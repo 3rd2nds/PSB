@@ -1,0 +1,14 @@
+services:
+  psb:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - psb-data:/data
+    environment:
+      - PSB_DB_PATH=/data/psb.db
+      - PSB_LOG_LEVEL=INFO
+    restart: unless-stopped
+
+volumes:
+  psb-data:
